@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Quiz Economia de Santos</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f4f8;
+      padding: 20px;
+    }
+    .quiz-container {
+      max-width: 700px;
+      margin: auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    h2 {
+      text-align: center;
+      color: #2c3e50;
+    }
+    .question {
+      margin-top: 20px;
+      font-size: 18px;
+    }
+    .options {
+      list-style: none;
+      padding: 0;
+    }
+    .options li {
+      margin: 10px 0;
+      padding: 10px;
+      background: #ecf0f1;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .options li:hover {
+      background: #d0e6f7;
+    }
+    .timer {
+      font-weight: bold;
+      color: #e74c3c;
+      text-align: right;
+    }
+    .score {
+      text-align: center;
+      font-size: 24px;
+      margin-top: 30px;
+      color: #27ae60;
+    }
+  </style>
+</head>
+<body>
+  <div class="quiz-container">
+    <h2>Quiz: Economia de Santos</h2>
+    <div class="timer">Tempo: <span id="tempo">15</span>s</div>
+    <div class="question" id="pergunta"></div>
+    <ul class="options" id="opcoes"></ul>
+    <div class="score" id="pontuacao"></div>
+  </div>
+
+  <script>
+    const perguntas = [
+      { pergunta: "Qual é o principal gerador de receitas da economia de Santos?", opcoes: ["Turismo", "Comércio", "Porto", "Cinema"], resposta: 2 },
+      { pergunta: "Quantas empresas de economia criativa havia em Santos em 2023?", opcoes: ["13.642", "17.812", "21.424", "7.479"], resposta: 2 },
+      { pergunta: "Qual foi o crescimento da economia criativa em Santos em 10 anos?", opcoes: ["30,5%", "209%", "8,1%", "55.508,46%"], resposta: 1 },
+      { pergunta: "Qual programa foi criado para divulgar artistas e artesãos durante a pandemia?", opcoes: ["Santos Criativa", "Feito em Santos", "Porto Criativo", "Santos Empreende"], resposta: 1 },
+      { pergunta: "Qual é o PIB per capita anual de Santos segundo o IBGE em 2021?", opcoes: ["R$ 21.424,00", "R$ 4,8 bilhões", "R$ 55.508,46", "R$ 1 milhão"], resposta: 2 },
+      { pergunta: "Em que ano Santos passou a integrar a rede de cidades criativas da Unesco?", opcoes: ["2013", "2015", "2019", "2022"], resposta: 1 },
+      { pergunta: "Qual área criativa é reconhecida pela Unesco em Santos?", opcoes: ["Música", "Design", "Cinema", "Artesanato"], resposta: 2 },
+      { pergunta: "Quantas feiras de economia criativa foram realizadas em Santos em 2023?", opcoes: ["26", "52", "100", "13"], resposta: 1 },
+      { pergunta: "Quantos artesãos estão cadastrados no programa Feito em Santos?", opcoes: ["500", "1.000", "2.600", "6.059"], resposta: 1 },
+      { pergunta: "Qual foi o faturamento gerado pelas feiras de economia criativa em 2023?", opcoes: ["R$ 500 mil", "R$ 1 milhão", "R$ 2 milhões", "R$ 5,2 bilhões"], resposta: 1 },
+      { pergunta: "Quantas atividades criativas havia em Santos em 2019?", opcoes: ["7.479", "13.642", "17.812", "21.424"], resposta: 1 },
+      { pergunta: "Quantas empresas foram abertas em Santos em 2023?", opcoes: ["2.271", "6.059", "80 mil", "2.560"], resposta: 1 },
+      { pergunta: "Quantos MEIs foram abertos em Santos em 2023?", opcoes: ["2.271", "6.059", "449", "1.000"], resposta: 0 },
+      { pergunta: "Quantas empresas foram abertas no primeiro semestre de 2024?", opcoes: ["2.271", "2.560", "6.059", "80 mil"], resposta: 1 },
+      { pergunta: "Quantos MEIs foram abertos no primeiro semestre de 2024?", opcoes: ["2.271", "449", "1.000", "13.642"], resposta: 1 },
+      { pergunta: "Quantas empresas estão cadastradas em Santos em julho de 2024?", opcoes: ["21.424", "80 mil", "6.059", "2.560"], resposta: 1 },
+      { pergunta: "Qual é o orçamento previsto para Santos em 2025?", opcoes: ["R$ 4,8 bilhões", "R$ 5,2 bilhões", "R$ 1 milhão", "R$ 55.508,46"], resposta: 1 },
+      { pergunta: "Qual foi o orçamento de Santos em 2024?", opcoes: ["R$ 4,8 bilhões", "R$ 5,2 bilhões", "R$ 1 milhão", "R$ 2,6 milhões"], resposta: 0 },
+      { pergunta: "Qual é a inflação estimada para 2024?", opcoes: ["2,6%", "3,8%", "8,1%", "209%"], resposta: 1 },
+      { pergunta: "Qual setor completa as principais atividades econômicas de Santos junto ao Porto e à economia criativa?", opcoes: ["Agricultura", "Indústria", "Comércio e serviços", "Transporte aéreo"], resposta: 2 },
+      { pergunta: "Qual evento internacional Santos sediou em 2022?", opcoes: ["Fórum de Economia Criativa", "Encontro da Unesco de Cidades Criativas", "Festival de Cinema Brasileiro", "Congresso de Turismo Sustentável"], resposta: 1 },
+      { pergunta: "Quantos representantes participaram do evento da Unesco em Santos?", opcoes: ["100", "300", "500", "1.000"], resposta: 1 },
+      { pergunta: "Quantas cidades estavam representadas no evento da Unesco?", opcoes: ["90", "106", "209", "52"], resposta: 1 },
+      { pergunta: "Quantos países estavam representados no evento da Unesco?", opcoes: ["52", "90", "106", "300"], resposta: 1 },
+      { pergunta: "Qual é o índice de crescimento da economia criativa entre 2019 e 2021?", opcoes: ["30,5%", "209%", "8,1%", "3,8%"], resposta: 0 },
+      { pergunta: "Qual programa municipal impulsionou a economia criativa durante a pandemia?", opcoes: ["Santos Criativa", "Feito em Santos", "Porto Empreendedor", "Santos Sustentável"], resposta: 1 },
+      { pergunta: "Qual é o canal principal de entrada e saída de cargas do Brasil?", opcoes: ["Aeroporto de Guarulhos", "Porto de Santos", "Rodovia Anchieta", "Ferrovia Paulista"], resposta: 1 },
+      { pergunta: "Qual é o papel do Porto na economia santista?", opcoes: ["Turismo", "Comércio local", "Principal gerador de renda", "Produção agrícola"], resposta: 2 },
+      { pergunta: "Qual setor teve crescimento mesmo com a pandemia?", opcoes: ["Indústria naval", "Economia criativa", "Transporte aéreo", "Comércio exterior"], resposta: 1 }
+    ];
+
+    let indice = 0;
+    let pontuacao = 0;
+    let tempo = 15;
+    let intervalo;
+
+    function carregarPergunta() {
+      if (indice >= perguntas.length) {
+        document.getElementById("pergunta").textContent = "Quiz finalizado!";
+        document.getElementById("opcoes").innerHTML = "";
+        document.getElementById("pontuacao").textContent
